@@ -1,4 +1,4 @@
-﻿# Windows Laptop Anti-Freeze, Wi-Fi/HAGS & NVMe Pagefile Optimizer
+# Windows Laptop Anti-Freeze, Wi-Fi/HAGS & NVMe Pagefile Optimizer
 # Safe, reversible Windows 10/11 tuning for ASUS i9-13900H + RTX 4070 (8 GB) & 16 GB RAM laptops.
 #
 # Fixes:
@@ -23,7 +23,15 @@ param(
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
     Write-Host "Requesting Administrator privileges..." -ForegroundColor Yellow
-    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -PagefileGB $PagefileGB -ModelsPath `"$ModelsPath`" -ProjectPath `"$ProjectPath`""
+    $argList = @(
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-File", "`"$PSCommandPath`"",
+        "-PagefileGB", "$PagefileGB",
+        "-ModelsPath", "`"$ModelsPath`"",
+        "-ProjectPath", "`"$ProjectPath`""
+    )
+    Start-Process powershell.exe -Verb RunAs -ArgumentList $argList
     exit 0
 }
 
@@ -53,7 +61,7 @@ Write-Host "Disabled USB Selective Suspend on active power plan" -ForegroundColo
 
 Write-Host "`n=== 2. Disabling Windows HAGS (Prevents RTX 4070 8GB VRAM UI Deadlocks) ===" -ForegroundColor Cyan
 Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\GraphicsDrivers" -Name "HwSchMode" -Type DWord -Value 1
-Write-Host "Set HwSchMode = 1 (Hardware-Accelerated GPU Scheduling OFF — active after reboot)" -ForegroundColor Green
+Write-Host "Set HwSchMode = 1 (Hardware-Accelerated GPU Scheduling OFF - active after reboot)" -ForegroundColor Green
 
 Write-Host "`n=== 3. Trimming Non-Essential / Crashing ASUS Background Services (Safe Mode) ===" -ForegroundColor Cyan
 $trimServices = @(
