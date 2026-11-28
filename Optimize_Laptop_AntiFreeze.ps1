@@ -75,11 +75,11 @@ foreach ($svcName in $trimServices) {
     $svc = Get-Service -Name $svcName -ErrorAction SilentlyContinue
     if ($svc) {
         try {
-            if ($svc.Status -eq 'Running') {
-                Stop-Service -Name $svcName -Force -ErrorAction SilentlyContinue
-            }
             Set-Service -Name $svcName -StartupType Manual -ErrorAction SilentlyContinue
-            Write-Host "Set $svcName -> Manual (stopped; fan/keyboard services kept intact)" -ForegroundColor Green
+            if ($svc.Status -eq 'Running') {
+                Stop-Service -Name $svcName -Force -NoWait -ErrorAction SilentlyContinue
+            }
+            Write-Host "Set $svcName -> Manual (stop requested; fan/keyboard services kept intact)" -ForegroundColor Green
         } catch {}
     }
 }
