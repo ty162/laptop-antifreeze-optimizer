@@ -3,10 +3,11 @@
 A lightweight, reversible Windows 10/11 PowerShell utility designed to stop UI freezes during heavy local AI inference (LM Studio / `llama.cpp`), game development (Godot, Roblox Studio, Blender), and 100% CPU builds on 16 GB RAM laptops.
 
 ## What It Does
-1. **Fixed NVMe Pagefile (`C:\pagefile.sys` → `32 GB`):** Locks the page file to a fixed size on your fast internal NVMe SSD to eliminate dynamic resize/fragmentation stalls under heavy memory pressure (and removes any unsafe page file on external USB drives).
-2. **Foreground Scheduler Anti-Freeze (`Win32PrioritySeparation = 0x26`):** Configures Windows for short, variable, foreground-boosted CPU quanta so your mouse, taskbar, and active window stay responsive even at 100% CPU.
-3. **Windows Defender Real-Time Scan Exclusions:** Excludes existing local LLM model folders (`D:\LMStudioModels`, `%USERPROFILE%\.lmstudio\models`) and your local coding projects folder from real-time scan I/O spikes.
-4. **Background Sync Priority Trim:** Sets `OneDrive` to `BelowNormal` CPU priority so background syncing doesn't cause foreground stutters.
+1. **Fixes Intel Wi-Fi (`Netwtw14`) & USB Power-Saving Freezes:** Disables Wi-Fi adapter power-saving sleep (`PnPCapabilities = 24`) and disables USB Selective Suspend on the active power plan.
+2. **Disables Windows HAGS (`HwSchMode = 1`):** Prevents desktop/mouse UI deadlocks when 8 GB laptop GPUs (e.g., RTX 4070 Laptop) hit VRAM limits during local AI inference.
+3. **Safe ASUS Service Trim:** Stops and sets non-essential/crashing ASUS diagnostic & AURA services (`ASUSSystemAnalysis`, `ASUSSystemDiagnosis`, `ASUSSoftwareManager`, `AsusAppService`, `LightingService`) to `Manual` while keeping core fan/keyboard services intact.
+4. **Fixed NVMe Pagefile (`C:\pagefile.sys` → `32 GB`):** Locks the page file to a fixed size on your fast internal NVMe SSD to eliminate dynamic resize/fragmentation stalls under heavy memory pressure (and removes any unsafe page file on external USB drives).
+5. **Foreground Scheduler Anti-Freeze (`Win32PrioritySeparation = 0x26`) + Defender Exclusions + OneDrive Priority:** Keeps UI responsive at 100% CPU, excludes local model & coding folders from Defender real-time I/O spikes, and sets `OneDrive` to `BelowNormal`.
 
 ## Usage
 1. Double-click **`Optimize_Laptop_AntiFreeze.bat`** (or run `Optimize_Laptop_AntiFreeze.ps1` in PowerShell).
